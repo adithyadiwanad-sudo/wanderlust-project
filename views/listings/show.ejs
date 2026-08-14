@@ -1,16 +1,16 @@
 <% layout("/layouts/boilerplate") %>
 
 <body>
-
+  <div>
     <div class="row mt-3">
         <div class="col-8 offset-2">
-            <h3>Listing Details</h3>
+            <h3><%= listing.title %></h3>
         </div>
 
             <div class="card col-8 offset-2 show-card">
                 <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing_image">
                 <div class="card-body">
-                    <b><p class="card-text"><%= listing.title %></p></b>
+                    <!-- <b><p class="card-text"><%= listing.title %></p></b> -->
                     <%= listing.description %> <br>
                     &#8377; <%= listing.price.toLocaleString("en-IN") %><br>
                     <%= listing.location %><br>
@@ -30,5 +30,24 @@
             <button type="submit" class="btn btn-dark offset-4">Delete</button>
         </form>
     </div>
+    <div class="col-8 ofset-3 mb-3">
+        <hr>
+        <h4>Leave a Review</h4>
+        <form action="/listings/<%= listing.id%>/reviews" method="POST" novalidate class="needs-validation">
+            <div class="mb-3 mt-3">
+                <label for="rating" class="form-label"> Rating</label>
+                <input type="range" min="1" max="5" id="rating" name="review[rating]" class="form-range"/>
+            </div>
+            <div class="mb-3 mt-3">
+                <label for="comment" class="form-label">Comments</label>
+                <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control" required></textarea>
+                <div class="invalid-feedback">Please add some comments for Review</div>
+            </div>
+            <button class="btn btn-outline-dark">Submit</button>
+        </form>
+        <hr>
+        <h4>All comments</h4>
+    </div>
     <br/>
+  </div>
 </body>
