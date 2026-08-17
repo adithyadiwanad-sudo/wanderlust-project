@@ -138,7 +138,7 @@ app.delete("/listings/:id", wrapAsync(async (req, res) => {
 }));
 
 //Reviews
-//Post rout
+//Post review rout
 app.post("/listings/:id/reviews", validateReview, wrapAsync(async(req, res) => {
     let listing = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
@@ -149,6 +149,20 @@ app.post("/listings/:id/reviews", validateReview, wrapAsync(async(req, res) => {
     await listing.save();
 
     res.redirect(`/listings/${listing._id}`)
+
+}));
+//Delete review rout
+app.delete("/listings/:id/reviews/:reviewId", wrapAsync(async (req, res) => {
+
+    let { id, reviewId } = req.params;
+
+    await Listing.findByIdAndUpdate(id, {
+        $pull: { reviews: reviewId }
+    });
+
+    await Review.findByIdAndDelete(reviewId);
+
+    res.redirect(`/listings/${id}`);
 
 }));
 

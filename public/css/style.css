@@ -90,6 +90,14 @@ body{
     background-color: white;
 }
 
+/* Review card */
+.review-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
 /* New page */
 .add-btn{
     background-color: #fe424d !important;
